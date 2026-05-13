@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3rjt2xdqqpol"]
+
+[ext_resource type="Script" uid="uid://cdwqkx6mrfaqq" path="res://Assets/Scripts/heart.gd" id="1_jje0h"]
+[ext_resource type="Texture2D" uid="uid://uohp6yc4pj3r" path="res://Assets/Sprites/Heart.png" id="1_xufro"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ccxc"]
+radius = 4.0
+
+[node name="Heart" type="Area2D"]
+script = ExtResource("1_jje0h")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_xufro")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1ccxc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
